@@ -74,8 +74,8 @@ static void browse(Writer* app, bool raw) {
     app->source = (TagReading){0};
     DialogsFileBrowserOptions options;
     dialog_file_browser_set_basic_options(&options, raw ? ".bin" : ".nfc", NULL);
-    options.base_path = raw ? BACKUP_DIRECTORY : "/ext/nfc";
-    FuriString* path = furi_string_alloc_set_str(options.base_path);
+    options.base_path = raw ? "/ext" : "/ext/nfc";
+    FuriString* path = furi_string_alloc_set_str(raw ? backup_browser_start() : options.base_path);
     if(dialog_file_browser_show(app->dialogs, path, path, &options)) {
         const char* selected = furi_string_get_cstr(path);
         if(raw) {
@@ -344,7 +344,7 @@ static void backup_tag(Writer* app) {
         const char* title = result == BackupOk ? "SD: 32 B verified" :
                             result == BackupWriteError ? "SD write failed" : "SD verify failed";
         char text[100];
-        snprintf(text, sizeof(text), "%s\n%s\n%s\n%s", title, BACKUP_DIRECTORY,
+        snprintf(text, sizeof(text), "%s\n%s\n%s\n%s", title, BACKUP_FOLDER,
                  path + sizeof(BACKUP_DIRECTORY), result == BackupOk ? "SD backup saved" : "Discard this file");
         message(app, text);
         break;

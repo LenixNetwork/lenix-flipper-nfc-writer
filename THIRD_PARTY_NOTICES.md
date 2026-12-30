@@ -102,3 +102,30 @@ Zur FAP gehören der passende bearbeitbare Quellstand, das Manifest, die Origina
 Die GPL umfasst die urheberrechtlich freigegebenen Bilddateien. LENIX bleibt eine Marke des jeweiligen Rechteinhabers. Die GPL gewährt keine Markenlizenz und keine Befugnis, den Eindruck einer offiziellen Ausgabe oder einer geschäftlichen Verbindung zu erwecken. Die Markenregelung stellt keine zusätzliche Bedingung für die GPL-konforme Nutzung, Bearbeitung oder Weitergabe der App dar.
 
 Flipper Zero und NXP ICODE SLIX-L dienen der Kompatibilitätsangabe. Rechte an Drittmarken verbleiben bei den jeweiligen Inhabern.
+
+## Katalogaufnahmen und native Menüschriften
+
+ss3.png zeigt das Startbild. ss0.png bis ss2.png enthalten das von Flipper Devices und Beitragenden entwickelte [Menü](https://github.com/flipperdevices/flipperzero-firmware/blob/1.5.1/applications/services/gui/modules/menu.c) der [Firmware unter GPLv3](https://github.com/flipperdevices/flipperzero-firmware/blob/1.5.1/LICENSE). Die [Canvas-Zuordnung](https://github.com/flipperdevices/flipperzero-firmware/blob/1.5.1/applications/services/gui/canvas.c) und die [Schriftdaten](https://github.com/flipperdevices/flipperzero-firmware/blob/1.5.1/lib/u8g2/u8g2_fonts.c) betreffen die Darstellung auf dem Gerät. Die App liefert keine Schriftsoftware mit. Die folgenden Herkunftshinweise gelten vorsorglich für die sichtbaren Zeichen der unveränderten Aufnahmen.
+
+- FontSecondary · [HaxrCorp 4089](https://fontstruct.com/fontstructions/show/192981) © 2009 sahwar, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [u8g2-Nachweis](https://github.com/olikraus/u8g2/wiki/fntgrpfontstruct). Bestehende Rechte an der Schrift bleiben erhalten. Soweit die Menüaufnahmen eine Bearbeitung dieser Schrift enthalten, gilt für diese Bearbeitung CC BY-SA 3.0. Die Aufnahmen dienen als separate Dokumentation.
+- FontPrimary · Adobe Helvetica Bold. Copyright (c) 1984, 1987 Adobe Systems Incorporated. All Rights Reserved. Copyright (c) 1988, 1991 Digital Equipment Corporation. All Rights Reserved. [X11-Hinweis aus u8g2](https://github.com/olikraus/u8g2/blob/master/LICENSE).
+
+Copyright 1984-1989, 1994 Adobe Systems Incorporated.
+Copyright 1988, 1994 Digital Equipment Corporation.
+
+Adobe is a trademark of Adobe Systems Incorporated which may be
+registered in certain jurisdictions.
+Permission to use these trademarks is hereby granted only in
+association with the images described in this file.
+
+Permission to use, copy, modify, distribute and sell this software
+and its documentation for any purpose and without fee is hereby
+granted, provided that the above copyright notices appear in all
+copies and that both those copyright notices and this permission
+notice appear in supporting documentation, and that the names of
+Adobe Systems and Digital Equipment Corporation not be used in
+advertising or publicity pertaining to distribution of the software
+without specific, written prior permission.  Adobe Systems and
+Digital Equipment Corporation make no representations about the
+suitability of this software for any purpose.  It is provided "as
+is" without express or implied warranty.

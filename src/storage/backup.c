@@ -14,6 +14,16 @@ static bool read_bytes(File* file, const char* path, uint8_t bytes[PayloadSize])
     return storage_file_close(file) && valid;
 }
 
+const char* backup_browser_start(void) {
+    Storage* storage = furi_record_open(RECORD_STORAGE);
+    const char* start = BACKUP_DIRECTORY;
+    if(!storage_dir_exists(storage, start)) {
+        start = storage_dir_exists(storage, "/ext/nfc/lenix") ? "/ext/nfc/lenix" : "/ext";
+    }
+    furi_record_close(RECORD_STORAGE);
+    return start;
+}
+
 bool load_backup(const char* path, Payload* output) {
     *output = (Payload){0};
     Storage* storage = furi_record_open(RECORD_STORAGE);
@@ -60,7 +70,7 @@ BackupResult backup_data(const TagReading* tag, char path[BackupPathSize]) {
     BackupResult result = BackupNoCard;
     if(storage_sd_status(storage) == FSE_OK) {
         result = BackupOpenError;
-        if(storage_simply_mkdir(storage, "/ext/nfc") &&
+        if(storage_simply_mkdir(storage, "/ext/apps_data") &&
            storage_simply_mkdir(storage, BACKUP_DIRECTORY)) {
             File* file = storage_file_alloc(storage);
             result = save_new(file, tag->payload.bytes, path);

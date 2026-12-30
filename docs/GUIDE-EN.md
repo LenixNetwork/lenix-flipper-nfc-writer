@@ -20,7 +20,7 @@ Copy only the FAP to /ext/apps/NFC/ with qFlipper. Open Apps → NFC and start t
 ## Read, back up and compare
 
 1. Hold one of your own NXP ICODE SLIX-L tags (8 × 4 bytes) in place. Scan Tag reads its UID and 32 data bytes. Press Next to page through blocks. L means locked, - means the lock bit is clear and ? means unknown. If reading fails, reposition the tag and scan again.
-2. Save Backup stores the data in /ext/nfc/lenix/ and reads it back for verification. Discard the file on SD errors. Load Backup accepts a 32-byte .bin file without UID or lock information.
+2. Save Backup stores the data and reads it back for verification. Discard the file on SD errors. Load Backup accepts a 32-byte .bin file without UID or lock information. New backups go to /ext/apps_data/lenix_nfc_writer/. Load Backup starts there, otherwise in the existing legacy folder /ext/nfc/lenix/ or at the card root. Press Back up to /ext and browse via nfc to reach older backups. Existing files stay in place. Load NFC File still opens /ext/nfc/.
 3. Load NFC File opens your own .nfc files in /ext/nfc/ (Flipper NFC v4, SLIX, eight four-byte blocks, up to 8192 bytes). Compare Data uses the cached scan. Verify Data scans again. Choose File or SD for the loaded reference or Last tag for the previous scan.
 4. Same 8 / Diff 0 means all data bytes match. Check UID and lock information separately. Press Next for details. Scan again after cancellation or a failed read.
 
