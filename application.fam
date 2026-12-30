@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 LENIX Network Solutions e.U.
+# SPDX-License-Identifier: GPL-3.0-only
+
+App(
+    appid="lenix_nfc_writer",
+    name="LENIX NFC Data Writer",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="lenix_nfc_writer_app",
+    requires=["gui", "dialogs", "storage"],
+    sources=["src/*.c", "src/gui/*.c", "src/storage/*.c", "src/nfc/*.c"],
+    stack_size=4096,
+    fap_icon="assets/app.png",
+    fap_icon_assets="assets",
+    fap_version="1.0.0",
+    fap_author="LENIX Network Solutions e.U.",
+    fap_category="NFC",
+)
