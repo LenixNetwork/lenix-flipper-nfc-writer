@@ -30,7 +30,7 @@ Die Abhängigkeitsprüfung mit GNU Arm GCC über elf Übersetzungseinheiten des 
 | Herkunft | Lizenzbefund und Nachweis |
 |---|---|
 | Arm CMSIS-Core | Fünf Header von Arm Limited, einschließlich cmsis_gcc.h und core_cm4.h, mit Hinweisen auf Apache-2.0. Copyright (c) 2009–2021 Arm Limited. Der [Lizenztext](Apache-2.0.txt) gilt für die entsprechenden Drittanteile. GPLv3 und Apache-2.0 sind [laut FSF miteinander vereinbar](https://www.gnu.org/licenses/license-list.html#apache2). |
-| STM32WB | Drei Geräteheader einschließlich stm32wb55xx.h und drei LL-Header für EXTI, GPIO und System. Copyright (c) 2019–2022 STMicroelectronics, je Datei abweichend. Sie verweisen auf die Komponentenlizenz. Die Herstellerprojekte weisen bei [CMSIS-Device-WB](https://github.com/STMicroelectronics/cmsis-device-wb) Apache-2.0 und beim [STM32WB HAL-Treiber](https://github.com/STMicroelectronics/stm32wbxx-hal-driver) BSD-3-Clause aus. Der SDK-Auszug enthält die jeweiligen Stammtexte nicht. Vor externer Ausgabe die benutzten Header mit den tatsächlichen Herstellerrevisionen abgleichen und die zugehörigen Hinweise weiterreichen. |
+| STM32WB | Drei Geräteheader einschließlich stm32wb55xx.h und drei LL-Header für EXTI, GPIO und System. Copyright (c) 2019–2022 STMicroelectronics, je Datei abweichend. | Die drei Geräteheader stimmen mit [CMSIS-Device-WB](https://github.com/STMicroelectronics/cmsis-device-wb/blob/d1b860584dfe24d40d455ae624ed14600dfa93c9/LICENSE.md) unter Apache-2.0 überein. Für die drei LL-Header gilt der [BSD-3-Clause-Text des HAL-Treibers](https://github.com/STMicroelectronics/stm32wbxx-hal-driver/blob/cfd0dd258cb031c95b2b2d6d04c19f9f625fe3e8/LICENSE.md). Die sechs Git-Blob-IDs entsprechen den von der offiziellen Firmware referenzierten Revisionen. Copyright und Bedingungen von STMicroelectronics sind unten wiedergegeben. |
 | M*LIB | Das verwendete Headerfragment m-core.h steht unter einem BSD-Zweiklauseltext. Der originale Vermerk folgt unten. Die Verwendung von Makros kann trotz fehlender Bibliotheksobjekte relevant sein. |
 | GCC und C-Header | limits.h, stdnoreturn.h, stddef.h, stdbool.h und stdarg.h enthalten Hinweise zur GCC-Laufzeitausnahme. Die übrigen Werkzeuge und Newlib-Header mit ihren eigenen Rechtstexten stammen aus der installierten Toolchain. Für den geprüften Build sind C-Laufzeitaufrufe Firmware-Importe. Kein eigenes Laufzeitpaket im Produktentwurf. |
 
@@ -57,6 +57,40 @@ DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
 (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
 LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
 ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+### STM32WB HAL – Originalhinweise
+
+Für die drei Header stm32wbxx_ll_exti.h, stm32wbxx_ll_gpio.h und stm32wbxx_ll_system.h gelten die folgenden Bedingungen aus dem Komponentenstamm. Der Hinweis auf die jeweilige Urheberschaft bleibt erhalten.
+
+```text
+Copyright 2019-2021 STMicroelectronics.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+this list of conditions and the following disclaimer in the documentation and/or
+other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors
+may be used to endorse or promote products derived from this software without
+specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
